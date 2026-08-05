@@ -1,0 +1,83 @@
+{
+  "description": "Chart observations and technical-analysis levels captured from TradingView-style 6M daily charts.",
+  "chartSettings": {
+    "range": "6M",
+    "indicators": [
+      { "name": "MACD", "params": { "fastLength": 5, "slowLength": 10, "source": "close" } },
+      { "name": "Moving Average Envelope" }
+    ]
+  },
+  "instruments": [
+    {
+      "symbol": "BTC/NZD",
+      "name": "Bitcoin / New Zealand Dollar",
+      "observedAt": "2026-08-05T23:26:00Z",
+      "lastPrice": 109870.35,
+      "change6M": { "absolute": -9294.55, "percent": -7.8 },
+      "range6M": { "high": 139000, "highDate": "2026-05", "low": 105000, "lowDate": "2026-07" },
+      "levels": {
+        "support": [
+          { "zone": [105000, 107000], "note": "Tested at least three times (mid-June, early July, late July/early Aug); the key floor of the current base." },
+          { "zone": [100000, 100000], "note": "Psychological round number below the range." }
+        ],
+        "resistance": [
+          { "zone": [114000, 116000], "note": "July swing highs; ceiling of the current consolidation range." },
+          { "zone": [120000, 120000], "note": "Former Feb-Apr support, now expected resistance on any breakout rally." },
+          { "zone": [130000, 130000], "note": "Prior distribution area below the May peak." }
+        ]
+      },
+      "momentum": {
+        "macd": "Histogram faded from deep red (May-June selloff) to small green bars hugging zero; signal lines converged near zero.",
+        "read": "Downtrend momentum exhausted, no confirmed new uptrend; consolidation/coiling."
+      },
+      "structure": "Feb ~115k -> May peak ~139k -> ~22% breakdown through June -> sideways base 105k-116k since early July. Recent lows slightly rising (Jul ~105k vs latest dip ~107k).",
+      "scenarios": [
+        { "name": "Range continuation", "bias": "base case", "trigger": "No catalyst", "path": "Chop between ~106k and ~115k; longer base above 105k is constructive." },
+        { "name": "Bullish break", "trigger": "Daily close above ~116k with MACD decisively positive", "path": "Breaks the sequence of lower highs from May; targets ~120k." },
+        { "name": "Bearish break", "trigger": "Close below ~105k", "path": "Stop-run through well-tested support opens a fast move toward 100k." }
+      ],
+      "caveats": [
+        "NZD-quoted pair: NZD/USD moves shift this chart even when BTC itself is flat.",
+        "Zones, not exact lines; crypto routinely overshoots both ways."
+      ]
+    },
+    {
+      "symbol": "NZD/USD",
+      "name": "New Zealand Dollar / United States Dollar",
+      "observedAt": "2026-08-05T23:30:00Z",
+      "lastPrice": 0.5886,
+      "change6M": { "absolute": -0.0052, "percent": -0.87 },
+      "range6M": { "high": 0.607, "highDate": "2026-02", "low": 0.563, "lowDate": "2026-07" },
+      "levels": {
+        "support": [
+          { "zone": [0.563, 0.568], "note": "Double-bottom area: late-March/early-April low and the early-July 6M low." },
+          { "zone": [0.578, 0.58], "note": "Intermediate shelf; late-July higher low formed above it." }
+        ],
+        "resistance": [
+          { "zone": [0.589, 0.592], "note": "Current test zone: repeated swing highs from April, June and now August." },
+          { "zone": [0.597, 0.6], "note": "Late-May spike high and the round 0.60 handle." },
+          { "zone": [0.605, 0.607], "note": "February 6M high." }
+        ]
+      },
+      "momentum": {
+        "macd": "Recent histogram bars green and expanding on the rebound off the July low; lines turning up through zero.",
+        "read": "Short-term bullish momentum within a broader sideways-to-down 6M drift."
+      },
+      "structure": "Feb ~0.605 -> decline to ~0.568 (early April) -> months of 0.57-0.60 chop -> 6M low ~0.563 early July -> recovery to 0.5886, now pressing the ~0.59 resistance band.",
+      "scenarios": [
+        { "name": "Rejection at 0.59", "bias": "watch", "trigger": "Failure at 0.589-0.592 band", "path": "Rotation back toward 0.578-0.58, keeping the 6M range intact." },
+        { "name": "Bullish break", "trigger": "Daily close above ~0.592", "path": "Opens 0.597-0.60; sequence of higher lows from July supports the attempt." },
+        { "name": "Bearish break", "trigger": "Close below ~0.578", "path": "Negates the recovery; retest of 0.563-0.568 double-bottom area." }
+      ],
+      "caveats": [
+        "Macro-driven pair: RBNZ/Fed rate differentials and risk sentiment dominate over pure chart levels."
+      ]
+    }
+  ],
+  "crossChecks": [
+    {
+      "note": "Implied BTC/USD from the two captures: 109870.35 * 0.5886 = ~64,670 USD.",
+      "asOf": "2026-08-05T23:30:00Z"
+    }
+  ]
+}
