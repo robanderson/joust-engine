@@ -20,6 +20,8 @@ The Phase 1 selection maps to these. There are two families with two different d
 
 | GLM model     | `glm` flag         | Notes                          |
 |---------------|--------------------|--------------------------------|
+| `glm-5.3`     | `--model glm-5.3`  | strongest, native 1M context (no [1m] suffix on the 5.3 family) |
+| `glm-5.3-flash` | `--model glm-5.3-flash` | fast 320B-A18B MoE, native 1M context |
 | `glm-5.2`     | `--model opus`     | strongest, 1M context          |
 | `glm-5.1`     | `--model glm-5.1`  | passed through directly        |
 | `glm-4.7`     | `--model sonnet`   |                                |
@@ -191,6 +193,8 @@ Workflow({ scriptPath: "<plugin-root>/workflows/tournament.mjs", args: <ARGS> })
 
 | GLM model | agentType |
 |-----------|-----------|
+| glm-5.3 | `joust-engine:joust-glm-5-3` |
+| glm-5.3-flash | `joust-engine:joust-glm-5-3-flash` |
 | glm-5.2 | `joust-engine:joust-glm-5-2` |
 | glm-5.1 | `joust-engine:joust-glm-5-1` |
 | glm-4.7 | `joust-engine:joust-glm-4-7` |

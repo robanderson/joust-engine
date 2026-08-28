@@ -125,10 +125,12 @@ Handle the answer (if Phase 0 already produced an `assignment` — a prose spec 
 - **Options 3, 4, or 5 (uniform Anthropic):** every attempt uses that single Anthropic model. Record the assignment, e.g. for N = 4 with Sonnet: `[sonnet, sonnet, sonnet, sonnet]`.
 - **Option 6 (GLM):** drill down with a second question, then stop again and wait. Every attempt uses the one chosen GLM model:
   > Which GLM model?
-  > 1. glm-5.2 — strongest, 1M context
-  > 2. glm-5.1
-  > 3. glm-4.7
-  > 4. glm-4.5-air — fastest, cheapest
+  > 1. glm-5.3 — strongest, native 1M context
+  > 2. glm-5.3-flash — fast 320B-A18B MoE, native 1M context
+  > 3. glm-5.2 — 1M context ([1m])
+  > 4. glm-5.1
+  > 5. glm-4.7
+  > 6. glm-4.5-air — fastest, cheapest
 
   Record the uniform assignment, e.g. for N = 4 with glm-5.2: `[glm-5.2, glm-5.2, glm-5.2, glm-5.2]`.
 - **Option 7 (Local):** the local model list is **dynamic**, so fetch it live before drilling down — run `omlx-models` (or `curl -s http://127.0.0.1:8000/v1/models -H "Authorization: Bearer $OMLX_AUTH_TOKEN" | jq -r '.data[].id'`). Present the returned model ids as a numbered menu, then stop and wait. Every attempt uses the one chosen local model id (recorded verbatim, e.g. `[gemma-4-26b-a4b-it-8bit, ...]`). If the server is unreachable (connection refused), tell the user the local server appears down and offer another tier. Local models are free but slower; flag that for larger N.

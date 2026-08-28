@@ -81,6 +81,13 @@ const NORMALISER = {
 
   // GLM (z.ai). Bare 'glm' defaults to glm-5.2 (documented strongest).
   'glm':         { model: 'glm-5.2',     dispatch: 'glm' },
+  // glm-5.3 (2026-08-14) + glm-5.3-flash (2026-08-26): native 1M context — the
+  //  [1m] suffix does NOT exist on the 5.3 family (z.ai 400s it); pass the bare id.
+  'glm 5.3':       { model: 'glm-5.3',       dispatch: 'glm' },
+  'glm-5.3':       { model: 'glm-5.3',       dispatch: 'glm' },
+  'glm 5.3 flash': { model: 'glm-5.3-flash', dispatch: 'glm' },
+  'glm-5.3-flash': { model: 'glm-5.3-flash', dispatch: 'glm' },
+  'glm 5.3-flash': { model: 'glm-5.3-flash', dispatch: 'glm' },
   'glm 5.2':     { model: 'glm-5.2',     dispatch: 'glm' },
   'glm-5.2':     { model: 'glm-5.2',     dispatch: 'glm' },
   'glm 5.1':     { model: 'glm-5.1',     dispatch: 'glm' },
@@ -198,7 +205,7 @@ const MODEL_TOKEN_RX =
     '|grok(?:\\s*-?\\s*(?:build|code|composer(?:\\s*-?\\s*2\\.5(?:\\s*-?\\s*fast)?)?))?' +
     // bare 'composer 2.5 fast' (no 'grok' prefix) — the operator's Composer name on its own
     '|composer(?:\\s*-?\\s*2\\.5(?:\\s*-?\\s*fast)?)?' +
-    '|glm(?:\\s*-?\\s*[0-9](?:\\.[0-9])?)?(?:\\s*-?\\s*air)?' +
+    '|glm(?:\\s*-?\\s*[0-9](?:\\.[0-9])?)?(?:\\s*-?\\s*(?:air|flash))?' +
     '|opus|sonnet|haiku|fable' +
     '|minimax(?:\\s*-?\\s*m3)?|m3' +
     // bare gpt-5.6 variant names (short aliases, like 'm3'/'composer'). Word-bounded
@@ -1105,7 +1112,7 @@ function parse(rawInput) {
     if (allUnknowns.length) {
       errors.push(
         'Unrecognised model token(s) in spec: ' + allUnknowns.map(u => '"' + u + '"').join(', ') +
-        '. Known: opus, sonnet, haiku, fable, glm[-5.2/5.1/4.7/4.5-air], codex[-low/medium/high/xhigh/-sol/terra/luna], ' +
+        '. Known: opus, sonnet, haiku, fable, glm[-5.3/5.3-flash/5.2/5.1/4.7/4.5-air], codex[-low/medium/high/xhigh/-sol/terra/luna], ' +
         'gpt-5.6, minimax-m3, grok[-build]/grok-composer-2.5-fast, or a live local id. Re-state the spec (a dropped token would silently change N).'
       );
       assignment = null;
