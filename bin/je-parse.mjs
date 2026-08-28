@@ -13,7 +13,7 @@
 //   The marker-adjacent size word (short/medium/long) and the prose model spec
 //   work identically to @@JE (spec sum supplies/overrides N). Bare @@FE with no
 //   N and no spec expands to the skill's documented default pool
-//   (2 opus, 2 sonnet, 2 glm-5.2, 2 codex-high, 2 minimax-m3 => N=10) and sets
+//   (2 opus, 2 sonnet, 2 glm-5.3-flash, 2 codex-high, 2 minimax-m3 => N=10) and sets
 //   feDefaultPool:true, needsGate:false (no interactive gate).
 //   @@FE and @@JE in ONE message is an error (never guess which engine).
 //
@@ -79,8 +79,8 @@ const NORMALISER = {
   // subagent model like the three above — the Agent tool accepts model:'fable' directly.
   'fable':  { model: 'fable',  dispatch: 'anthropic' },
 
-  // GLM (z.ai). Bare 'glm' defaults to glm-5.2 (documented strongest).
-  'glm':         { model: 'glm-5.2',     dispatch: 'glm' },
+  // GLM (z.ai). Bare 'glm' defaults to glm-5.3-flash (operator default since 2026-08-28).
+  'glm':         { model: 'glm-5.3-flash', dispatch: 'glm' },
   // glm-5.3 (2026-08-14) + glm-5.3-flash (2026-08-26): native 1M context — the
   //  [1m] suffix does NOT exist on the 5.3 family (z.ai 400s it); pass the bare id.
   'glm 5.3':       { model: 'glm-5.3',       dispatch: 'glm' },
@@ -132,7 +132,7 @@ const NORMALISER = {
   // connector-licensed unknown scan (locateUnknownNearConnector captures only the
   // FIRST word of an item; every multi-word token's head word is a valid alias —
   // cf. 'glm', 'codex', 'minimax', 'composer'). Maps to the 5.6 base, like bare
-  // 'glm' -> glm-5.2.
+  // 'glm' -> glm-5.3-flash.
   'gpt':         { model: 'gpt-5.6',     dispatch: 'codex' },
 
   // MiniMax (new provider since the design doc). Like any single-model provider.
@@ -160,7 +160,7 @@ const NORMALISER = {
 };
 
 // Top Mixed preset pool, in remainder-priority order.
-const TOP_MIXED_POOL = ['opus', 'glm-5.2', 'codex-xhigh'];
+const TOP_MIXED_POOL = ['opus', 'glm-5.3-flash', 'codex-xhigh'];
 
 // ---------------------------------------------------------------------------
 // Plan/Implement round split (2026-07-03 design).
@@ -174,18 +174,18 @@ const TOP_MIXED_POOL = ['opus', 'glm-5.2', 'codex-xhigh'];
 // pool sum is M (implementers in round 3/4). Both are capped by N_MAX.
 const PLAN_DEFAULT_POOL = [
   'opus', 'opus', 'sonnet', 'sonnet', 'codex-xhigh', 'codex-xhigh',
-  'glm-5.2', 'glm-5.2', 'minimax-m3', 'minimax-m3',
+  'glm-5.3-flash', 'glm-5.3-flash', 'minimax-m3', 'minimax-m3',
 ];
 // 2026-07-03: sonnet joined the implement pool (Sonnet 5 = newer base, better value; Rob wants
 // opus >= 2 AND sonnet >= 2), trading one codex-high seat to keep M lean.
-const IMPLEMENT_DEFAULT_POOL = ['opus', 'opus', 'sonnet', 'sonnet', 'codex-xhigh', 'glm-5.2'];
+const IMPLEMENT_DEFAULT_POOL = ['opus', 'opus', 'sonnet', 'sonnet', 'codex-xhigh', 'glm-5.3-flash'];
 
 // @@FE (Fable Engine) default draft pool — the skill's documented default N=10
 // pool for a bare @@FE (no N, no spec). Codex at HIGH (not xhigh: near-equal
-// draft quality, materially faster); glm-5.2 viable because a compose round has
+// draft quality, materially faster); glm-5.3-flash viable because a compose round has
 // no council to gridlock. See skills/fable-engine/SKILL.md "Phase 0: Parse".
 const FE_DEFAULT_POOL = [
-  'opus', 'opus', 'sonnet', 'sonnet', 'glm-5.2', 'glm-5.2',
+  'opus', 'opus', 'sonnet', 'sonnet', 'glm-5.3-flash', 'glm-5.3-flash',
   'codex-high', 'codex-high', 'minimax-m3', 'minimax-m3',
 ];
 
@@ -543,8 +543,8 @@ function locateUnknownNearConnector(msg) {
 // ---------------------------------------------------------------------------
 // Top Mixed preset.
 //   keyword 'top mixed' / 'top-mix' / 'top mix' + an N -> allocate N across
-//   [opus, glm-5.2, codex-high] as evenly as possible, remainder priority
-//   opus > glm-5.2 > codex-high. N2 special-cases to opus+glm-5.2 (1/1/0).
+//   [opus, glm-5.3-flash, codex-high] as evenly as possible, remainder priority
+//   opus > glm-5.3-flash > codex-high. N2 special-cases to opus+glm-5.3-flash (1/1/0).
 // ---------------------------------------------------------------------------
 const TOP_MIXED_RX = /\btop[\s-]*mix(?:ed)?\b/i;
 // A leading count for top mixed, e.g. '6 top mixed'.
@@ -552,7 +552,7 @@ const TOP_MIXED_LEADCOUNT_RX = /(\d+)\s*top[\s-]*mix(?:ed)?\b/i;
 
 function topMixedAssignment(n) {
   if (!Number.isSafeInteger(n) || n < 2 || n > N_MAX) return [];
-  if (n === 2) return ['opus', 'glm-5.2']; // 1/1/0 by spec
+  if (n === 2) return ['opus', 'glm-5.3-flash']; // 1/1/0 by spec
   const base = Math.floor(n / 3);
   let rem = n % 3;
   const counts = [base, base, base];
