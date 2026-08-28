@@ -282,6 +282,10 @@ Rules:
 
 // GLM display model -> the `claude` --model flag that selects it on the z.ai endpoint.
 const GLM_FLAG = {
+  // 5.3 family (2026-08): bare ids pass straight through to z.ai — native 1M
+  // context, and the [1m] suffix does not exist for them (z.ai 400s it).
+  'glm-5.3': '--model glm-5.3',
+  'glm-5.3-flash': '--model glm-5.3-flash',
   'glm-5.2': '--model opus',
   'glm-5.1': '--model glm-5.1',
   'glm-4.7': '--model sonnet',

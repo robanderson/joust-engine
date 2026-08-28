@@ -25,8 +25,8 @@ only next to the marker, stripped from the task). A prose model spec (`2 opus, 3
 xhigh, ...`, same grammar as @@JE) overrides the default pool; its sum overrides N.
 Task = the message with marker/spec stripped.
 
-Default pool (N=10): `2 opus, 2 sonnet, 2 glm-5.2, 2 codex-high, 2 minimax-m3` — codex at
-HIGH (not xhigh: near-equal draft quality, materially faster), glm-5.2 viable here because
+Default pool (N=10): `2 opus, 2 sonnet, 2 glm-5.3-flash, 2 codex-high, 2 minimax-m3` — codex at
+HIGH (not xhigh: near-equal draft quality, materially faster), glm-5.3-flash viable here because
 a compose round has no council to gridlock (give it the long-profile wall-clock if the task
 is heavy). Most seats bill non-Anthropic providers, so a wide round is cheap on the
 Anthropic budget while the orchestrator's spend goes where it is unique: the composite and

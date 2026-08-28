@@ -172,8 +172,8 @@ parseCase('explicit gpt-5.5 effort tiers unchanged next to 5.6 variants',
 parseCase('variant names are word-bounded: "2 solver bugs" is task text, not a spec',
   'fix 2 solver bugs @@JE:4',
   { n: 4, z: 1, assignment: null, task: 'fix 2 solver bugs' }, { noErrors: true });
-parseCase('spec bare glm -> 5.2', 'do x with 3 glm @@JE',
-  { n: 3, z: 1, assignment: ['glm-5.2', 'glm-5.2', 'glm-5.2'] }, { noErrors: true });
+parseCase('spec bare glm -> 5.3-flash (operator default 2026-08-28)', 'do x with 3 glm @@JE',
+  { n: 3, z: 1, assignment: ['glm-5.3-flash', 'glm-5.3-flash', 'glm-5.3-flash'] }, { noErrors: true });
 parseCase('spec minimax', 'do y with 2 minimax @@JE',
   { n: 2, z: 1, assignment: ['minimax-m3', 'minimax-m3'] }, { noErrors: true });
 
@@ -191,11 +191,11 @@ parseCase('spec grok strips spec from task', '@@JE 2 grok improve the parser',
 
 // --- Top Mixed preset ---
 parseCase('top mixed N=6', 'do abc top mixed @@JE:6',
-  { n: 6, z: 1, preset: 'top-mixed', assignment: ['opus', 'opus', 'glm-5.2', 'glm-5.2', 'codex-xhigh', 'codex-xhigh'] }, { noErrors: true });
+  { n: 6, z: 1, preset: 'top-mixed', assignment: ['opus', 'opus', 'glm-5.3-flash', 'glm-5.3-flash', 'codex-xhigh', 'codex-xhigh'] }, { noErrors: true });
 parseCase('top mixed leadcount 5', 'do abc 5 top mixed @@JE',
-  { n: 5, z: 1, preset: 'top-mixed', assignment: ['opus', 'opus', 'glm-5.2', 'glm-5.2', 'codex-xhigh'] }, { noErrors: true });
+  { n: 5, z: 1, preset: 'top-mixed', assignment: ['opus', 'opus', 'glm-5.3-flash', 'glm-5.3-flash', 'codex-xhigh'] }, { noErrors: true });
 parseCase('top mixed N=2', 'do abc with top-mix @@JE:2',
-  { n: 2, z: 1, preset: 'top-mixed', assignment: ['opus', 'glm-5.2'] }, { noErrors: true });
+  { n: 2, z: 1, preset: 'top-mixed', assignment: ['opus', 'glm-5.3-flash'] }, { noErrors: true });
 
 // --- conflict (explicit N vs prose) ---
 parseCase('conflict 4 vs 5', 'improve X @@JE:4 with 2 opus, 2 glm, 1 codex',
@@ -423,16 +423,16 @@ parseCase('D-0007 leading "and" kept', '@@JE:3 and then ship it',
 unit('normalise opus', normaliseModel('opus') && normaliseModel('opus').model === 'opus');
 unit('normalise codex high', normaliseModel('codex high') && normaliseModel('codex high').model === 'codex-high');
 unit('normalise codex-high dash', normaliseModel('codex-high') && normaliseModel('codex-high').model === 'codex-high');
-unit('normalise bare glm', normaliseModel('glm') && normaliseModel('glm').model === 'glm-5.2');
+unit('normalise bare glm', normaliseModel('glm') && normaliseModel('glm').model === 'glm-5.3-flash');
 unit('normalise bare grok -> grok-build', normaliseModel('grok') && normaliseModel('grok').model === 'grok-build');
 unit('normalise grok dispatch is grok', normaliseModel('grok') && normaliseModel('grok').dispatch === 'grok');
 unit('normalise grok composer 2.5 fast', normaliseModel('grok composer 2.5 fast') && normaliseModel('grok composer 2.5 fast').model === 'grok-composer-2.5-fast');
 unit('normalise grok-composer-2.5-fast dash', normaliseModel('grok-composer-2.5-fast') && normaliseModel('grok-composer-2.5-fast').model === 'grok-composer-2.5-fast');
 unit('normalise bare composer -> grok-composer', normaliseModel('composer 2.5 fast') && normaliseModel('composer 2.5 fast').model === 'grok-composer-2.5-fast');
 unit('normalise unknown -> null', normaliseModel('gpt4') === null);
-unit('topMixed N=2', eq(topMixedAssignment(2), ['opus', 'glm-5.2']));
-unit('topMixed N=6', eq(topMixedAssignment(6), ['opus', 'opus', 'glm-5.2', 'glm-5.2', 'codex-xhigh', 'codex-xhigh']));
-unit('topMixed N=5', eq(topMixedAssignment(5), ['opus', 'opus', 'glm-5.2', 'glm-5.2', 'codex-xhigh']));
+unit('topMixed N=2', eq(topMixedAssignment(2), ['opus', 'glm-5.3-flash']));
+unit('topMixed N=6', eq(topMixedAssignment(6), ['opus', 'opus', 'glm-5.3-flash', 'glm-5.3-flash', 'codex-xhigh', 'codex-xhigh']));
+unit('topMixed N=5', eq(topMixedAssignment(5), ['opus', 'opus', 'glm-5.3-flash', 'glm-5.3-flash', 'codex-xhigh']));
 unit('expandSpec basic', eq(expandSpec('2 opus, 1 sonnet').assignment, ['opus', 'opus', 'sonnet']));
 unit('Z_MAX is 5', Z_MAX === 5);
 unit('N_MAX is 16', N_MAX === 16);
@@ -675,7 +675,7 @@ unit('IMPLEMENT_DEFAULT_POOL has >=2 opus and >=2 sonnet',
 parseCase('FE bare -> default pool n=10', 'fix the parser @@FE',
   { task: 'fix the parser', n: 10, mode: 1, z: 1, fe: true, composeOnly: true,
     feDefaultPool: true, needsGate: false,
-    assignment: ['opus', 'opus', 'sonnet', 'sonnet', 'glm-5.2', 'glm-5.2',
+    assignment: ['opus', 'opus', 'sonnet', 'sonnet', 'glm-5.3-flash', 'glm-5.3-flash',
                  'codex-high', 'codex-high', 'minimax-m3', 'minimax-m3'] },
   { noErrors: true });
 parseCase('FE bare marker-first task kept (D-0007 shape)', '@@FE fix the parser bug',
@@ -753,7 +753,7 @@ parseCase('FE prose grand loops invalid', 'do abc, 2 grand loops @@FE',
 
 // --- unit: the exported default pool matches the skill's documented pool ---
 unit('FE_DEFAULT_POOL is the documented N=10 pool', eq(FE_DEFAULT_POOL,
-  ['opus', 'opus', 'sonnet', 'sonnet', 'glm-5.2', 'glm-5.2',
+  ['opus', 'opus', 'sonnet', 'sonnet', 'glm-5.3-flash', 'glm-5.3-flash',
    'codex-high', 'codex-high', 'minimax-m3', 'minimax-m3']));
 
 // --- CLI: @@FE round-trips through the CLI guard ---

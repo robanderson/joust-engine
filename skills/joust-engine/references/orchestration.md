@@ -20,6 +20,8 @@ The Phase 1 selection maps to these. There are two families with two different d
 
 | GLM model     | `glm` flag         | Notes                          |
 |---------------|--------------------|--------------------------------|
+| `glm-5.3`     | `--model glm-5.3`  | strongest, native 1M context (no [1m] suffix on the 5.3 family) |
+| `glm-5.3-flash` | `--model glm-5.3-flash` | fast 320B-A18B MoE, native 1M context |
 | `glm-5.2`     | `--model opus`     | strongest, 1M context          |
 | `glm-5.1`     | `--model glm-5.1`  | passed through directly        |
 | `glm-4.7`     | `--model sonnet`   |                                |
@@ -182,7 +184,7 @@ Workflow({ scriptPath: "<plugin-root>/workflows/tournament.mjs", args: <ARGS> })
 ```
 
 - When `implement` is true the engine forces the plan phase to the **two-pass spine** (Round 2 always) so the winning design brief is refined before any expensive implementation, then bundles the winning brief verbatim into `${runDir}/_winning-plan/plan.md` and hands it to each implementer as an **approach + acceptance-criteria contract** (the deliberate seed exception; implementation details belong to the implementers).
-- **Default pools** (`bin/je-parse.mjs`): plan `PLAN_DEFAULT_POOL` = `2 opus, 2 sonnet, 2 codex-high, 2 glm-5.2, 2 minimax` (N=10); implement `IMPLEMENT_DEFAULT_POOL` = `2 opus, 2 sonnet, 1 codex-high, 1 glm-5.2` (M=6). A phase-scoped spec (`Plan: … , Implement: …`) overrides the relevant pool.
+- **Default pools** (`bin/je-parse.mjs`): plan `PLAN_DEFAULT_POOL` = `2 opus, 2 sonnet, 2 codex-high, 2 glm-5.3-flash, 2 minimax` (N=10); implement `IMPLEMENT_DEFAULT_POOL` = `2 opus, 2 sonnet, 1 codex-high, 1 glm-5.3-flash` (M=6). A phase-scoped spec (`Plan: … , Implement: …`) overrides the relevant pool.
 - **Judging:** plan rounds use the **plan-lens** council (feasibility/completeness/risk/security-by-design/simplicity); implement rounds use the **code-lens** council. Same engine, selected per judging point (see `references/review-rubric.md`). A **plan NO_CONSENSUS returns before any implement spend** (`no_consensus:true`, `winner:null` in `mapping.json`), and a plan-final steelman tie returns `needs_orchestrator_pick` the same way. The implement result is persisted to `${runDir}/implement.json` (`rounds`, `winner`, `winnerRound`, `needs_human`, `needs_orchestrator_pick?`).
 
 **Investigate args (INVESTIGATE→COMPOSITE v1, spec 2026-07-06).** `investigate: true` (default false; ignored when `implement` is set) switches Round 1 attempts to the `investigate` brief kind — each seat returns a short **FINDINGS.md** (diagnosis + VERIFIABLE evidence citations — file:line / artifact paths / log excerpts — + a candidate improvement sketch; altitude-guarded: findings only, never fixes; same single-pass + save contract + hard stop as the other kinds) — and IMPLIES `composeOnly` semantics: the engine stages/validates the pool, runs a G2 **evidence-verification pass** (one deterministic HELPER_MODEL shell step, mechanical-gate shape: extracts each valid candidate's cited paths with the pure-block citation grammar and grep-checks them against the snapshot/context — working tree, pinned `baseRef` via `git cat-file`, or the `contextFiles` bundle — then stamps a `--- Evidence check --- / EVIDENCE: n cited, m verified` block into `_pool.md`; fail-safe: an unverifiable citation is stamped-but-unverified, a dead helper degrades to unstamped, nothing is ever invalidated), and returns `{ poolPath, round1.mapping (rows gain evidence: {cited, verified}), candidates[], investigate: true, rc_summary }` for the orchestrating composer — no councils, no round 2 (see the fable-engine skill's "Investigate mode" for the compose/union discipline). Issue-intake is SKILL-side, not an engine arg: for a `fix #NNN` task the orchestrator runs `gh issue view NNN` and installs the issue title+body verbatim as `task` (the original request/constitution), passing the files the issue names as `contextFiles`.
@@ -191,6 +193,8 @@ Workflow({ scriptPath: "<plugin-root>/workflows/tournament.mjs", args: <ARGS> })
 
 | GLM model | agentType |
 |-----------|-----------|
+| glm-5.3 | `joust-engine:joust-glm-5-3` |
+| glm-5.3-flash | `joust-engine:joust-glm-5-3-flash` |
 | glm-5.2 | `joust-engine:joust-glm-5-2` |
 | glm-5.1 | `joust-engine:joust-glm-5-1` |
 | glm-4.7 | `joust-engine:joust-glm-4-7` |
@@ -378,7 +382,7 @@ In neither round, and in either mode, tell an agent it is one of several, what N
 Each attempt's assigned model decides how it is launched. The **brief is identical either way** — same task text, same one diversity modifier, same isolation and self-summary rules — only the launch mechanism differs.
 
 - **Anthropic attempt (`opus`/`sonnet`/`haiku`):** spawn a sub-agent via the Task tool with that `model`, as usual.
-- **GLM attempt (`glm-5.2`/`glm-5.1`/`glm-5`/`glm-4.7`/`glm-4.5-air`):** the Task tool cannot target a GLM model, so launch it by shelling out to the `glm` CLI (see next subsection). It runs agentic with tools in its own workspace, exactly like a Task sub-agent, but on the GLM backend.
+- **GLM attempt (`glm-5.3`/`glm-5.3-flash`/`glm-5.2`/`glm-5.1`/`glm-5`/`glm-4.7`/`glm-4.5-air`):** the Task tool cannot target a GLM model, so launch it by shelling out to the `glm` CLI (see next subsection). It runs agentic with tools in its own workspace, exactly like a Task sub-agent, but on the GLM backend.
 
 A single round can mix both paths (e.g. Mixed mode): launch the Task sub-agents and the `glm` background commands in the same turn so the whole round runs concurrently, then collect all deliverables together.
 
